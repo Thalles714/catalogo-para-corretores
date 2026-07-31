@@ -1,4 +1,3 @@
-![Uploading {564A24A5-2F2F-4072-A819-000BFCA20CD6}.png…]()
 # Catálogo Rural
 
 Aplicação web para publicação e gerenciamento de imóveis rurais, máquinas e equipamentos agrícolas.
