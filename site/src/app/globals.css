@@ -1,0 +1,1131 @@
+/* =========================================================================
+   PIAUÍ — design tokens
+   Primitives (--piaui-*) are the single source of truth.
+   @theme maps them to Tailwind utilities (bg-brand-green, text-ink, …).
+   Never: --color-x: var(--color-x)  (circular).
+   ========================================================================= */
+
+@import "tailwindcss";
+
+:root {
+  /* ---------- COLOR PRIMITIVES ---------------------------------------- */
+  /* Graphite + steel — metallic, not pastel washes */
+  --piaui-ink: #121612;
+  --piaui-ink-muted: #545c57;
+  --piaui-paper: #e6e9e7;
+  --piaui-paper-elevated: #f0f2f0;
+  --piaui-line: #b8c0bb;
+
+  --piaui-brand-green: #005400;
+  --piaui-brand-green-hover: #003d00;
+  --piaui-brand-green-soft: #cfd6d1;
+  --piaui-brand-orange: #fca830;
+  --piaui-brand-orange-hover: #e8941c;
+  --piaui-brand-orange-soft: #d9d4cb;
+
+  --piaui-machine: #005400;
+  --piaui-machine-soft: #c8d0cb;
+  --piaui-rural: #9a6200;
+  --piaui-rural-soft: #d4cfc6;
+
+  --piaui-success: #1f7a3f;
+  --piaui-success-soft: #cdd6d0;
+  --piaui-warning: #a16207;
+  --piaui-warning-soft: #d8d2c6;
+  --piaui-danger: #b42318;
+  --piaui-danger-soft: #d9d0ce;
+  --piaui-danger-hover: #912018;
+
+  --piaui-focus-ring: #005400;
+
+  /* Admin chrome — dark metal console */
+  --piaui-admin-ink: #0e1110;
+  --piaui-admin-panel: #171b19;
+  --piaui-admin-elevated: #1e2421;
+  --piaui-admin-line: rgb(255 255 255 / 0.1);
+  --piaui-admin-muted: #9aa3a0;
+
+  /* Semantic aliases (non-theme consumers / base layer) */
+  --color-ink: var(--piaui-ink);
+  --color-ink-muted: var(--piaui-ink-muted);
+  --color-paper: var(--piaui-paper);
+  --color-paper-elevated: var(--piaui-paper-elevated);
+  --color-line: var(--piaui-line);
+  --color-brand-green: var(--piaui-brand-green);
+  --color-brand-green-hover: var(--piaui-brand-green-hover);
+  --color-brand-green-soft: var(--piaui-brand-green-soft);
+  --color-brand-orange: var(--piaui-brand-orange);
+  --color-brand-orange-hover: var(--piaui-brand-orange-hover);
+  --color-brand-orange-soft: var(--piaui-brand-orange-soft);
+  --color-machine: var(--piaui-machine);
+  --color-machine-soft: var(--piaui-machine-soft);
+  --color-rural: var(--piaui-rural);
+  --color-rural-soft: var(--piaui-rural-soft);
+  --color-success: var(--piaui-success);
+  --color-success-soft: var(--piaui-success-soft);
+  --color-warning: var(--piaui-warning);
+  --color-warning-soft: var(--piaui-warning-soft);
+  --color-danger: var(--piaui-danger);
+  --color-danger-soft: var(--piaui-danger-soft);
+  --color-danger-hover: var(--piaui-danger-hover);
+  --color-focus-ring: var(--piaui-focus-ring);
+
+  /* ---------- TIPOGRAFIA ---------------------------------------------- */
+  /* Inter only — legible for older public readers. SIL OFL 1.1 */
+  --font-display: var(--font-inter), ui-sans-serif, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, sans-serif;
+
+  --text-display: clamp(2.5rem, 1.7rem + 3.2vw, 4.25rem);
+  --text-h1: clamp(2rem, 1.55rem + 1.9vw, 3rem);
+  --text-h2: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  --text-h3: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  --text-h4: 1.125rem;
+  --text-body: 1.0625rem;
+  --text-body-sm: 0.9375rem;
+  --text-caption: 0.8125rem;
+  --text-label: 0.875rem;
+
+  --leading-display: 1.2;
+  --leading-heading: 1.3;
+  --leading-body: 1.6;
+  --tracking-display: -0.02em;
+  --tracking-heading: -0.015em;
+
+  /* ---------- ESPAÇAMENTO / LAYOUT ------------------------------------ */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-section: clamp(3rem, 2rem + 4vw, 5.5rem);
+  --space-gutter: clamp(1rem, 0.6rem + 2vw, 1.75rem);
+
+  --container-max: 70rem;
+  --container-narrow: 40rem;
+  --container-editorial: 45rem;
+  --content-width: min(100% - (2 * var(--space-gutter)), var(--container-max));
+
+  /* ---------- FORMA / SOMBRA / MOTION --------------------------------- */
+  --piaui-radius-sm: 0.375rem;
+  --piaui-radius-md: 0.5rem;
+  --piaui-radius-lg: 0.75rem;
+  --radius-sm: var(--piaui-radius-sm);
+  --radius-md: var(--piaui-radius-md);
+  --radius-lg: var(--piaui-radius-lg);
+
+  --piaui-shadow-sm: 0 1px 2px rgb(20 24 22 / 0.06);
+  --piaui-shadow-md: 0 4px 14px rgb(20 24 22 / 0.08);
+  --shadow-sm: var(--piaui-shadow-sm);
+  --shadow-md: var(--piaui-shadow-md);
+
+  /* Strong ease-out (UI); emphasized for entrances */
+  --ease-standard: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-emphasized: cubic-bezier(0.2, 0.9, 0.1, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --duration-slow: 320ms;
+
+  /* Motion system — Coffee-Tech–inspired timing, Piauí tokens */
+  --motion-fast: 150ms;
+  --motion-base: 220ms;
+  --motion-enter: 420ms;
+  --motion-distance: 16px;
+  --motion-stagger: 60ms;
+  --motion-hover-scale: 1.025;
+
+  /* Sticky header — measured live on the bar; max drives hash scroll-margin */
+  --header-height: 4.8125rem; /* ~77px fallback (desktop initial) */
+  --header-height-max: 4.8125rem;
+  --header-scroll-gap: 1.25rem; /* 20px breathing below sticky bar */
+  --header-scroll-margin: calc(
+    var(--header-height-max) + var(--header-scroll-gap)
+  );
+  --header-offset: var(--header-height);
+
+  --background: var(--piaui-paper);
+  --foreground: var(--piaui-ink);
+  --accent: var(--piaui-brand-green);
+  --accent-hover: var(--piaui-brand-green-hover);
+  --muted: var(--piaui-ink-muted);
+  --border: var(--piaui-line);
+}
+
+@theme inline {
+  --color-background: var(--piaui-paper);
+  --color-foreground: var(--piaui-ink);
+  --color-ink: var(--piaui-ink);
+  --color-ink-muted: var(--piaui-ink-muted);
+  --color-paper: var(--piaui-paper);
+  --color-paper-elevated: var(--piaui-paper-elevated);
+  --color-line: var(--piaui-line);
+  --color-brand-green: var(--piaui-brand-green);
+  --color-brand-green-hover: var(--piaui-brand-green-hover);
+  --color-brand-green-soft: var(--piaui-brand-green-soft);
+  --color-brand-orange: var(--piaui-brand-orange);
+  --color-brand-orange-hover: var(--piaui-brand-orange-hover);
+  --color-brand-orange-soft: var(--piaui-brand-orange-soft);
+  --color-machine: var(--piaui-machine);
+  --color-machine-soft: var(--piaui-machine-soft);
+  --color-rural: var(--piaui-rural);
+  --color-rural-soft: var(--piaui-rural-soft);
+  --color-success: var(--piaui-success);
+  --color-success-soft: var(--piaui-success-soft);
+  --color-warning: var(--piaui-warning);
+  --color-warning-soft: var(--piaui-warning-soft);
+  --color-danger: var(--piaui-danger);
+  --color-danger-soft: var(--piaui-danger-soft);
+  --color-danger-hover: var(--piaui-danger-hover);
+  --color-focus: var(--piaui-focus-ring);
+
+  --font-sans: var(--font-inter), ui-sans-serif, sans-serif;
+  --font-display: var(--font-inter), ui-sans-serif, sans-serif;
+
+  --radius-sm: var(--piaui-radius-sm);
+  --radius-md: var(--piaui-radius-md);
+  --radius-lg: var(--piaui-radius-lg);
+
+  --shadow-sm: var(--piaui-shadow-sm);
+  --shadow-md: var(--piaui-shadow-md);
+
+  --ease-standard: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-emphasized: cubic-bezier(0.2, 0.9, 0.1, 1);
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+
+  /* Roomier defaults for large Inter headings (elderly-friendly) */
+  --text-lg--line-height: 1.5;
+  --text-xl--line-height: 1.45;
+  --text-2xl--line-height: 1.4;
+  --text-3xl--line-height: 1.3;
+  --text-4xl--line-height: 1.25;
+  --text-5xl--line-height: 1.2;
+  --text-6xl--line-height: 1.15;
+  --text-7xl--line-height: 1.12;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    background: var(--piaui-paper);
+    color: var(--piaui-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+  }
+
+  /* Sticky header hash offset — driven by --header-scroll-margin */
+  #catalogo,
+  #sobre,
+  #contato {
+    scroll-margin-top: var(--header-scroll-margin);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: var(--tracking-heading);
+    line-height: var(--leading-heading);
+    color: var(--piaui-ink);
+  }
+
+  h1 {
+    font-size: var(--text-h1);
+    letter-spacing: var(--tracking-display);
+    line-height: var(--leading-display);
+  }
+
+  h2 {
+    font-size: var(--text-h2);
+  }
+
+  h3 {
+    font-size: var(--text-h3);
+  }
+
+  h4 {
+    font-size: var(--text-h4);
+  }
+
+  p {
+    color: var(--piaui-ink);
+  }
+
+  a {
+    color: var(--piaui-brand-green);
+    text-underline-offset: 0.15em;
+  }
+
+  a:hover {
+    color: var(--piaui-brand-green-hover);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--piaui-focus-ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--piaui-brand-orange-soft);
+    color: var(--piaui-ink);
+  }
+}
+
+@layer utilities {
+  .ds-container {
+    width: var(--content-width);
+    margin-inline: auto;
+  }
+
+  /* Part 4 — wide topbar band (~94–96vw) with safe side margins */
+  .site-header-bar {
+    width: min(96vw, calc(100% - 2 * clamp(0.75rem, 2.5vw, 1.75rem)));
+    margin-inline: auto;
+  }
+
+  .site-topbar-catalog::after {
+    content: "";
+    position: absolute;
+    left: 0.875rem;
+    right: 0.875rem;
+    bottom: 0.35rem;
+    height: 1.5px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    pointer-events: none;
+  }
+
+  .site-topbar-catalog:hover::after,
+  .site-topbar-catalog:focus-visible::after,
+  .site-topbar-catalog--active::after,
+  .site-topbar-catalog[aria-expanded="true"]::after {
+    transform: scaleX(1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-topbar-catalog::after {
+      transition: none;
+    }
+  }
+
+  /* Hero carousel — thin rail progress (6s dwell; duration from --hero-autoplay-ms) */
+  @keyframes hero-rail-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  .hero-rail-progress {
+    transform: scaleX(0);
+    transform-origin: left center;
+    animation: hero-rail-progress var(--hero-autoplay-ms, 6000ms) linear forwards;
+  }
+
+  .hero-rail-progress--paused {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-rail-progress {
+      animation: none;
+      transform: scaleX(1);
+    }
+  }
+
+  .ds-container-narrow {
+    width: min(100% - (2 * var(--space-gutter)), var(--container-narrow));
+    margin-inline: auto;
+  }
+
+  .ds-display {
+    font-family: var(--font-display);
+    font-size: var(--text-display);
+    line-height: var(--leading-display);
+    letter-spacing: var(--tracking-display);
+    font-weight: 700;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-display-safe {
+    font-family: var(--font-display);
+    line-height: 1.35;
+  }
+
+  /**
+   * Brushed metal + glass — category tiles, elevated public surfaces.
+   * Cool steel gradient (not pastel washes) with chrome edge + blur.
+   */
+  .category-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 5.5rem;
+    padding: 1.25rem 1rem;
+    text-align: center;
+    border-radius: var(--radius-md);
+    border: none;
+    background: var(--piaui-paper-elevated);
+    box-shadow: 0 4px 14px rgb(18 22 18 / 0.08);
+  }
+
+  .category-card:hover {
+    box-shadow: 0 8px 20px rgb(18 22 18 / 0.12);
+  }
+
+  .listing-product-card {
+    border: 1px solid var(--piaui-line);
+    border-radius: var(--radius-md);
+    background: var(--piaui-paper-elevated);
+    box-shadow: 0 4px 14px rgb(18 22 18 / 0.07);
+    overflow: hidden;
+  }
+
+  .listing-product-card:hover {
+    box-shadow: 0 8px 20px rgb(18 22 18 / 0.1);
+  }
+
+  .listing-product-card__body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem 1.25rem 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .listing-product-card__body {
+      gap: 0.625rem;
+      padding: 1.25rem 1.5rem 1.5rem;
+    }
+  }
+
+  .glass-panel {
+    border: 1px solid var(--piaui-line);
+    background: var(--piaui-paper-elevated);
+    box-shadow: 0 8px 24px rgb(18 22 18 / 0.08);
+  }
+
+  .ds-caption {
+    font-size: var(--text-caption);
+    color: var(--piaui-ink-muted);
+  }
+
+  .ds-label {
+    font-size: var(--text-label);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .ds-container-editorial {
+    width: min(100% - (2 * var(--space-gutter)), var(--container-editorial));
+    margin-inline: auto;
+  }
+
+  /* Section rhythm — Campo técnico */
+  .section-compact {
+    padding-block: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  }
+
+  .section-editorial {
+    padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+  }
+
+  .section-catalog {
+    padding-block: clamp(2rem, 1.5rem + 2vw, 3rem);
+  }
+
+  /* Catalog primary filter pills — explicit padding so text never sits on the border */
+  .catalog-filter-pill {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.875rem 1.5rem;
+    border-radius: 0.375rem;
+    border-width: 1px;
+    border-style: solid;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color var(--motion-fast) var(--ease-standard),
+      border-color var(--motion-fast) var(--ease-standard),
+      color var(--motion-fast) var(--ease-standard);
+  }
+
+  .catalog-filter-pill:focus-visible {
+    outline: 2px solid var(--piaui-focus-ring);
+    outline-offset: 2px;
+  }
+
+  .catalog-filter-pill--idle {
+    border-color: var(--piaui-line);
+    background: #fff;
+    color: var(--piaui-ink);
+  }
+
+  .catalog-filter-pill--idle:hover {
+    border-color: color-mix(in srgb, var(--piaui-brand-green) 40%, var(--piaui-line));
+    background: var(--piaui-brand-green-soft);
+    color: var(--piaui-ink);
+  }
+
+  .catalog-filter-pill--active-machine {
+    border-color: var(--piaui-brand-green);
+    background: var(--piaui-brand-green);
+    color: #fff;
+  }
+
+  .catalog-filter-pill--active-machine:hover {
+    color: #fff;
+  }
+
+  .catalog-filter-pill--active-rural {
+    border-color: var(--piaui-rural);
+    background: var(--piaui-rural);
+    color: #fff;
+  }
+
+  .catalog-filter-pill--active-rural:hover {
+    color: #fff;
+  }
+
+  .section-ink {
+    padding-block: clamp(3.5rem, 2.5rem + 4vw, 5.5rem);
+    background: var(--piaui-ink);
+    color: #fff;
+  }
+
+  .section-elevated {
+    background: color-mix(in srgb, var(--piaui-paper-elevated) 70%, var(--piaui-paper));
+  }
+
+  /* Soft field band — catalog / rails (steel wash, not pastel) */
+  .section-field {
+    background: color-mix(in srgb, var(--piaui-brand-green-soft) 40%, var(--piaui-paper));
+  }
+
+  /* Admin — dark metal console */
+  .admin-sidebar-surface {
+    background:
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--piaui-admin-elevated) 88%, #2a3230) 0%,
+        var(--piaui-admin-panel) 100%
+      );
+    color: #f3f5f4;
+    border-color: var(--piaui-admin-line);
+  }
+
+  .admin-table-surface {
+    background: color-mix(in srgb, var(--piaui-admin-elevated) 35%, var(--piaui-paper-elevated));
+  }
+
+  .admin-shell-canvas {
+    background:
+      radial-gradient(
+        120% 80% at 100% 0%,
+        color-mix(in srgb, var(--piaui-brand-green) 12%, transparent),
+        transparent 55%
+      ),
+      var(--piaui-paper);
+  }
+
+  .admin-glass-card {
+    border: 1px solid var(--piaui-line);
+    border-radius: var(--radius-lg);
+    background: var(--piaui-paper-elevated);
+    box-shadow: 0 10px 28px rgb(14 17 16 / 0.1);
+  }
+
+  .admin-topbar-glass {
+    border-bottom: 1px solid color-mix(in srgb, white 30%, var(--piaui-line));
+    background: color-mix(in srgb, var(--piaui-paper) 72%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  /* Hero entrance — visible by default; hide only after html.motion-ready */
+  .hero-enter > * {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html.motion-ready .hero-enter:not(.is-ready) > * {
+      opacity: 0;
+      transform: translateY(var(--motion-distance));
+    }
+
+    html.motion-ready .hero-enter.is-ready > * {
+      animation: hero-rise var(--motion-enter) var(--ease-emphasized) both;
+    }
+
+    html.motion-ready .hero-enter.is-ready > *:nth-child(1) {
+      animation-delay: 0ms;
+    }
+    html.motion-ready .hero-enter.is-ready > *:nth-child(2) {
+      animation-delay: var(--motion-stagger);
+    }
+    html.motion-ready .hero-enter.is-ready > *:nth-child(3) {
+      animation-delay: calc(var(--motion-stagger) * 2);
+    }
+    html.motion-ready .hero-enter.is-ready > *:nth-child(4) {
+      animation-delay: calc(var(--motion-stagger) * 3);
+    }
+  }
+
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(var(--motion-distance));
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes search-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes search-rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Expanded topbar search — settles in place of the header */
+  @keyframes search-header {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Shared text metrics: label + ghost are plain text on one baseline */
+  .site-search-bar {
+    --site-search-size: 1.0625rem;
+  }
+
+  @media (min-width: 640px) {
+    .site-search-bar {
+      --site-search-size: 1.125rem;
+    }
+  }
+
+  .site-search-label,
+  .site-search-ghost,
+  .site-search-input {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: var(--site-search-size);
+    line-height: 1;
+  }
+
+  .site-search-label {
+    display: inline-block;
+  }
+
+  .site-search-ghost {
+    display: block;
+  }
+
+  .site-search-input {
+    display: block;
+    height: 100%;
+    background: transparent;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .site-search-input::-webkit-search-decoration,
+  .site-search-input::-webkit-search-cancel-button,
+  .site-search-input::-webkit-search-results-button,
+  .site-search-input::-webkit-search-results-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+  }
+
+  /* Scroll reveal — visible by default; hide only after html.motion-ready (Part 2.3C) */
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html.motion-ready .reveal[data-reveal][data-state="hidden"] {
+      opacity: 0;
+      transform: translateY(var(--motion-distance));
+    }
+
+    html.motion-ready .reveal[data-reveal][data-state="visible"] {
+      transition:
+        opacity var(--motion-enter) var(--ease-standard),
+        transform var(--motion-enter) var(--ease-standard);
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Graphic compositions for media slots / placeholders */
+  .graphic-field {
+    background-color: var(--piaui-ink);
+    background-image:
+      linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--piaui-brand-green) 35%, transparent) 0%,
+        transparent 45%
+      ),
+      linear-gradient(
+        320deg,
+        color-mix(in srgb, var(--piaui-brand-orange) 28%, transparent) 0%,
+        transparent 40%
+      ),
+      repeating-linear-gradient(
+        -12deg,
+        transparent,
+        transparent 28px,
+        rgb(255 255 255 / 0.04) 28px,
+        rgb(255 255 255 / 0.04) 29px
+      );
+  }
+
+  .graphic-machine {
+    background-color: var(--piaui-machine-soft);
+    background-image:
+      linear-gradient(
+        160deg,
+        color-mix(in srgb, var(--piaui-brand-green) 18%, transparent),
+        transparent 55%
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 22px,
+        rgb(0 84 0 / 0.06) 22px,
+        rgb(0 84 0 / 0.06) 23px
+      );
+  }
+
+  .graphic-rural {
+    background-color: var(--piaui-rural-soft);
+    background-image:
+      linear-gradient(
+        200deg,
+        color-mix(in srgb, var(--piaui-brand-orange) 22%, transparent),
+        transparent 50%
+      ),
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 18px,
+        rgb(184 106 0 / 0.07) 18px,
+        rgb(184 106 0 / 0.07) 19px
+      );
+  }
+
+  /* —— Part 2.3D: ButtonSweep —— */
+  /* Exit 500ms (base); enter 640ms on :hover / :focus-visible */
+  .btn-sweep {
+    transition:
+      color 500ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      border-color 500ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      background-color 500ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      transform 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .btn-sweep:hover,
+  .btn-sweep:focus-visible {
+    transition-duration: 640ms, 640ms, 640ms, 150ms;
+  }
+
+  .btn-sweep__fill {
+    position: absolute;
+    inset: 0;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    pointer-events: none;
+    z-index: 0;
+    border-radius: inherit;
+  }
+
+  /* Orange on paper: sweep fills ink for AA contrast mid-animation */
+  .btn-sweep--orange .btn-sweep__fill {
+    background: var(--piaui-ink);
+  }
+
+  .btn-sweep--outline .btn-sweep__fill {
+    background: currentColor;
+  }
+
+  /* Dark / ink: orange fill → ink text */
+  .btn-sweep--ink .btn-sweep__fill {
+    background: var(--piaui-brand-orange);
+  }
+
+  /* WhatsApp soft green: dark green fill → light text/icon */
+  .btn-sweep--whatsapp .btn-sweep__fill {
+    background: var(--piaui-brand-green-hover);
+  }
+
+  .btn-sweep:hover .btn-sweep__fill,
+  .btn-sweep:focus-visible .btn-sweep__fill {
+    transform: scaleX(1);
+    transition-duration: 640ms;
+  }
+
+  .btn-sweep__label {
+    transition: color 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .btn-sweep:hover .btn-sweep__label,
+  .btn-sweep:focus-visible .btn-sweep__label {
+    transition-duration: 640ms;
+  }
+
+  .btn-sweep--orange:hover,
+  .btn-sweep--orange:focus-visible {
+    color: var(--piaui-paper);
+    border-color: var(--piaui-ink);
+  }
+
+  .btn-sweep--ink:hover,
+  .btn-sweep--ink:focus-visible {
+    color: var(--piaui-ink);
+    border-color: var(--piaui-brand-orange);
+  }
+
+  .btn-sweep--whatsapp:hover,
+  .btn-sweep--whatsapp:focus-visible {
+    color: var(--piaui-paper);
+    border-color: var(--piaui-brand-green-hover);
+  }
+
+  .btn-sweep--outline:hover .btn-sweep__label,
+  .btn-sweep--outline:focus-visible .btn-sweep__label {
+    color: var(--piaui-paper);
+  }
+
+  .btn-sweep--outline.btn-sweep--on-paper:hover .btn-sweep__label,
+  .btn-sweep--outline.btn-sweep--on-paper:focus-visible .btn-sweep__label {
+    color: var(--piaui-paper);
+  }
+
+  /* Outline on paper (topbar): fill ink, label becomes paper */
+  .btn-sweep--outline.text-ink .btn-sweep__fill {
+    background: var(--piaui-ink);
+  }
+
+  .btn-sweep--outline.text-ink:hover .btn-sweep__label,
+  .btn-sweep--outline.text-ink:focus-visible .btn-sweep__label {
+    color: var(--piaui-paper);
+  }
+
+  .btn-sweep--outline.text-white .btn-sweep__fill,
+  .btn-sweep--outline.border-white .btn-sweep__fill {
+    background: var(--piaui-paper);
+  }
+
+  .btn-sweep--outline.text-white:hover .btn-sweep__label,
+  .btn-sweep--outline.text-white:focus-visible .btn-sweep__label,
+  .btn-sweep--outline.border-white:hover .btn-sweep__label,
+  .btn-sweep--outline.border-white:focus-visible .btn-sweep__label {
+    color: var(--piaui-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn-sweep__fill {
+      transform: none;
+      opacity: 0;
+      transition: opacity 150ms ease;
+    }
+
+    .btn-sweep:hover .btn-sweep__fill,
+    .btn-sweep:focus-visible .btn-sweep__fill {
+      opacity: 1;
+    }
+
+    .btn-sweep--orange:hover,
+    .btn-sweep--orange:focus-visible {
+      background: var(--piaui-ink);
+      color: var(--piaui-paper);
+    }
+
+    .btn-sweep--ink:hover,
+    .btn-sweep--ink:focus-visible {
+      background: var(--piaui-brand-orange);
+      color: var(--piaui-ink);
+    }
+
+    .btn-sweep--whatsapp:hover,
+    .btn-sweep--whatsapp:focus-visible {
+      background: var(--piaui-brand-green-hover);
+      color: var(--piaui-paper);
+    }
+
+    .btn-sweep--outline.text-ink:hover,
+    .btn-sweep--outline.text-ink:focus-visible {
+      background: var(--piaui-ink);
+      color: var(--piaui-paper);
+    }
+
+    .btn-sweep--outline.text-white:hover,
+    .btn-sweep--outline.text-white:focus-visible,
+    .btn-sweep--outline.border-white:hover,
+    .btn-sweep--outline.border-white:focus-visible {
+      background: var(--piaui-paper);
+      color: var(--piaui-ink);
+    }
+  }
+
+  /* —— Part 2.3D: Light editorial hero (public Home) —— */
+  .hero-editorial {
+    background: var(--piaui-paper);
+    color: var(--piaui-ink);
+  }
+
+  .hero-editorial__title {
+    /* Display — fluid; dominant without overflowing older readers */
+    font-size: clamp(2rem, 1.15rem + 4.2vw, 4.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    max-width: 100%;
+  }
+
+  .hero-editorial__title-line {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .hero-editorial__title-stack--compact {
+    display: none;
+  }
+
+  /* ≤360px: alternate lock (no orphan words) */
+  @media (max-width: 360px) {
+    .hero-editorial__title {
+      font-size: clamp(1.75rem, 8.5vw, 2.15rem);
+    }
+
+    .hero-editorial__title-stack--default {
+      display: none;
+    }
+
+    .hero-editorial__title-stack--compact {
+      display: block;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero-editorial__title {
+      max-width: 100%;
+    }
+
+    .hero-editorial__band {
+      margin-top: auto;
+    }
+  }
+
+  /*
+   * Design System only — interactive media demo (not loaded on Home).
+   * Kept for /design-system; Home must not import these components.
+   */
+  .hero-media-stage {
+    position: relative;
+    perspective: 900px;
+    width: 100%;
+    max-width: 22rem;
+    aspect-ratio: 4 / 5;
+    min-height: 17.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .hero-media-stage {
+      max-width: 26rem;
+    }
+  }
+
+  .hero-media-transform {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    transform: translate3d(var(--hero-tx, 0), var(--hero-ty, 0), 0)
+      rotateX(var(--hero-rx, 0deg)) rotateY(var(--hero-ry, 0deg))
+      scale(var(--hero-scale, 1));
+    transform-style: preserve-3d;
+    will-change: transform;
+    border-radius: 0.375rem;
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    background: color-mix(in srgb, var(--piaui-ink) 88%, var(--piaui-brand-green));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-media-transform {
+      transform: none;
+      will-change: auto;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .hero-media-transform {
+      transform: none;
+    }
+  }
+
+  .hero-territory__glow {
+    position: absolute;
+    inset: 10% 5% 20%;
+    background: radial-gradient(
+      ellipse at 60% 40%,
+      color-mix(in srgb, var(--piaui-brand-orange) 28%, transparent),
+      transparent 65%
+    );
+    transform: translate3d(
+      var(--hero-parallax-x, 0),
+      var(--hero-parallax-y, 0),
+      0
+    );
+  }
+
+  .hero-territory__grid {
+    position: absolute;
+    inset: 0;
+    opacity: 0.35;
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  }
+
+  .hero-territory__relief {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+  }
+
+  .hero-territory__land {
+    fill: color-mix(in srgb, var(--piaui-brand-green) 45%, #0a120e);
+  }
+
+  .hero-territory__ridge {
+    stroke: rgb(255 255 255 / 0.45);
+    fill: none;
+  }
+
+  .hero-territory__ridge--soft {
+    stroke: rgb(255 255 255 / 0.22);
+  }
+
+  .hero-territory__accent {
+    stroke: var(--piaui-brand-orange);
+    fill: none;
+    stroke-linecap: round;
+  }
+
+  .hero-territory__mark {
+    stroke: rgb(255 255 255 / 0.35);
+    fill: transparent;
+  }
+
+  .hero-territory__mark-core {
+    fill: color-mix(in srgb, var(--piaui-brand-orange) 80%, white);
+  }
+
+  .hero-territory__parallax {
+    position: absolute;
+    right: 12%;
+    top: 18%;
+    width: 28%;
+    height: 28%;
+    border: 1px solid rgb(255 255 255 / 0.18);
+    border-radius: 999px;
+    transform: translate3d(
+      var(--hero-parallax-x, 0),
+      var(--hero-parallax-y, 0),
+      0
+    );
+  }
+
+  /* —— Part 2.4: Catalog mega menu —— */
+  .catalog-mega {
+    box-shadow: 0 12px 28px rgb(20 24 22 / 0.06);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .catalog-mega {
+      animation: catalog-mega-in 320ms var(--ease-standard) both;
+    }
+  }
+
+  @keyframes catalog-mega-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

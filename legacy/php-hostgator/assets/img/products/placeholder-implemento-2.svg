@@ -1,0 +1,8 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720" role="img" aria-label="Implemento · vista 2">
+  <rect width="960" height="720" fill="#E8F0E8"/>
+  <rect x="40" y="40" width="880" height="640" fill="none" stroke="#005000" stroke-width="3" stroke-dasharray="12 10" opacity="0.45"/>
+  <circle cx="480" cy="300" r="70" fill="none" stroke="#005000" stroke-width="4" opacity="0.5"/>
+  <path d="M450 300h60M480 270v60" stroke="#005000" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+  <text x="480" y="430" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#141814">Implemento · vista 2</text>
+  <text x="480" y="470" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" fill="#5C655C">Foto ilustrativa · Piauí Tratores</text>
+</svg>

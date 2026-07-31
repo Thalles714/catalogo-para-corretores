@@ -1,0 +1,282 @@
+/* =========================================================================
+   COFFEE-TECH — DESIGN TOKENS
+   Extraído do site original (coffee-tech.com) em 18/07/2026
+   Sistema fluido: a maioria dos tamanhos usa `vw` para escalar com a tela.
+   ========================================================================= */
+
+:root {
+
+  /* ---------- COR ---------------------------------------------------- */
+  --color-dark-blue:      #0D0E13;  /* fundo principal / texto sobre claro */
+  --color-creme:          #F3EDE3;  /* texto principal sobre fundo escuro */
+  --color-creme-light:    #FBF8F3;  /* branco quente, texto de botão */
+  --color-beige:          #E5E2DD;  /* superfícies secundárias claras */
+  --color-grey-beige:     #67625E;  /* texto secundário sobre claro */
+  --color-med-beige:      #6f6f73;  /* texto terciário / legendas */
+  --color-orange:         #C8603D;  /* cor de destaque / CTA principal */
+  --color-orange-hover:   #A85032;  /* estado hover do laranja */
+  --color-product-bg:         #DCD8D3; /* fundo de card de produto */
+  --color-product-bg-hover:   #EFECE8; /* fundo de card de produto no hover */
+  --color-product-stroke:     #ffffff; /* borda de card de produto */
+
+  /* ---------- TIPOGRAFIA ---------------------------------------------- */
+  --font-primary: 'Inter', sans-serif;      /* padrão ocidental */
+  --font-rtl:     'Google Sans', sans-serif; /* usado em hebraico (rtl) */
+
+  /* pesos usados no site, do mais leve ao mais pesado */
+  --weight-light:    100;
+  --weight-regular:  400;
+  --weight-medium:   450;
+  --weight-semibold: 500;
+  --weight-bold:     600;
+
+  /* escala fluida (desktop) — usa vw para escalar com a viewport */
+  --text-h1:  7.876vw;   /* hero / título de página */
+  --text-h2:  4.4vw;
+  --text-h3:  3.515vw;
+  --text-h4:  1.782vw;
+  --text-h5:  1.361vw;
+  --text-h6:  1.361vw;
+  --text-body: 1vw;
+  --text-link: 1.08vw;
+  --text-tag:  0.619vw;
+
+  /* letter-spacing negativo (aperta o tipo em telas grandes) */
+  --tracking-h1: -0.07em;
+  --tracking-h2: -0.065em;
+  --tracking-h3: -0.06em;
+  --tracking-h4: -0.05em;
+  --tracking-h5: -0.03em;
+  --tracking-link: -0.02em;
+
+  /* line-height por elemento */
+  --leading-h1: 0.9;
+  --leading-h2: 0.97;
+  --leading-h3: 1;
+  --leading-h4: 1.3;
+  --leading-h5: 1.4;
+  --leading-body: 1.5;
+
+  /* ---------- ESPAÇAMENTO ------------------------------------------- */
+  --space-section:      2.89vw;   /* gap padrão entre blocos de texto */
+  --space-sides:        4.63vw;   /* padding lateral das seções (desktop) */
+  --space-sides-mobile: 5.5vw;
+  --grid-gap:           2.89vw;   /* gap do grid de 12 colunas */
+  --box-padding:        2vw 2.5vw;
+  --box-padding-mobile: 5vw 5.5vw;
+
+  /* ---------- GRID / LAYOUT ------------------------------------------- */
+  --grid-columns: 12;
+  --container-width: 90.7%;
+  --breakpoint-tablet: 769px;
+  --breakpoint-mobile: 768px;
+  --breakpoint-small:  650px;
+
+  /* ---------- FORMA (raio / borda) ------------------------------------ */
+  --radius-base:   0.868vw;  /* cards, botões, imagens */
+  --radius-pill:   100vw;    /* tags e badges */
+  --border-width:  0.08vw;   /* borda padrão de botão */
+
+  /* ---------- SOMBRA --------------------------------------------------- */
+  --shadow-soft:    0 2px 8px rgba(0,0,0,.12);
+  --shadow-deep:    0 10px 28px rgba(0,0,0,.4);
+  --shadow-glow:    0 0 0 .8vw rgba(200,96,61,.15), 0 0 1.5vw rgba(200,96,61,.4);
+  --shadow-footer:  0 -0.5vw 2vw rgba(13,14,19,.1);
+
+  /* ---------- MOVIMENTO (timing/easing) -------------------------------- */
+  --ease-standard: cubic-bezier(.50,0,0,.99);
+  --ease-cta:      cubic-bezier(.60,.50,0,1);
+  --ease-simple:   ease;
+  --duration-short:  0.3s;
+  --duration-base:   0.6s;
+  --duration-overlay: 0.8s;
+  --duration-theme:  0.5s;
+}
+
+/* Idioma RTL (hebraico) troca a fonte e a direção */
+html:lang(he) {
+  --font-primary: var(--font-rtl);
+  direction: rtl;
+}
+
+/* =========================================================================
+   RESET MÍNIMO (igual ao do site original)
+   ========================================================================= */
+*{ box-sizing:border-box; margin:0; padding:0; }
+
+html{ width:100%; height:100%; overflow-x:hidden; }
+
+body,html{
+  background: var(--color-dark-blue);
+  font-family: var(--font-primary);
+  font-size: 1vw; /* base fluida — 1vw = 1 "unidade" da escala tipográfica */
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,h2,h3,h4,h5,h6{
+  font-weight: var(--weight-regular);
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+
+h1{ font-size:var(--text-h1); font-weight:var(--weight-semibold); letter-spacing:var(--tracking-h1); line-height:var(--leading-h1); }
+h2{ font-size:var(--text-h2); font-weight:var(--weight-bold);      letter-spacing:var(--tracking-h2); line-height:var(--leading-h2); }
+h3{ font-size:var(--text-h3); font-weight:var(--weight-bold);      letter-spacing:var(--tracking-h3); line-height:var(--leading-h3); }
+h4{ font-size:var(--text-h4); font-weight:var(--weight-bold);      letter-spacing:var(--tracking-h4); line-height:var(--leading-h4); }
+h5,h6{ font-size:var(--text-h5); font-weight:var(--weight-semibold); letter-spacing:var(--tracking-h5); line-height:var(--leading-h5); }
+
+/* Em telas de celular a escala vw precisa ser recalculada (vw de tela menor) */
+@media (max-width: 768px){
+  body,html{ font-size: 2vw; }
+  h1{ font-size:15vw; line-height:.95; }
+  h2{ font-size:11.3vw; line-height:1; }
+  h3{ font-size:9vw; line-height:1.05; }
+  h4{ font-size:5.87vw; line-height:1.35; }
+  h5,h6{ font-size:4.8vw; line-height:1.45; }
+}
+
+/* =========================================================================
+   COMPONENTES BASE
+   ========================================================================= */
+
+/* --- Tag / badge --- */
+.tag{
+  font-size: var(--text-tag);
+  border: 1px solid var(--color-dark-blue);
+  display: inline-block;
+  padding: 0.3vw 0.5vw;
+  border-radius: var(--radius-pill);
+  text-transform: uppercase;
+  font-weight: var(--weight-bold);
+  line-height: 1;
+}
+
+/* --- Link de texto sublinhado --- */
+.text-link{
+  display:inline-block;
+  font-size: var(--text-link);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-link);
+  line-height:1;
+  white-space:nowrap;
+  position:relative;
+}
+
+/* --- Botões --- */
+button{
+  all: unset;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.7vw;
+  font-size:.9vw;
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-link);
+  line-height:1;
+  padding:.8vw 1.5vw;
+  cursor:pointer;
+  border-radius: var(--radius-base);
+  transition: opacity var(--duration-short) ease;
+}
+
+/* Botão preenchido (CTA primário) */
+button.filled{
+  background: var(--color-orange);
+  color: var(--color-creme-light);
+  border: var(--border-width) solid var(--color-orange);
+  position: relative;
+  overflow: hidden;
+  transition: color var(--duration-base) var(--ease-cta);
+}
+button.filled::before{
+  content:'';
+  position:absolute; inset:0;
+  background: var(--color-creme-light);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-base) var(--ease-cta);
+  z-index:0;
+}
+button.filled:hover::before{ transform: scaleX(1); }
+button.filled:hover{ color: var(--color-orange); }
+button.filled > *{ position:relative; z-index:1; }
+
+/* Botão contornado (CTA secundário) */
+button.hollow{
+  background: transparent;
+  color: var(--color-creme-light);
+  border: var(--border-width) solid var(--color-creme-light);
+  position: relative;
+  overflow: hidden;
+}
+button.hollow::before{
+  content:'';
+  position:absolute; inset:0;
+  background: var(--color-creme-light);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-base) var(--ease-cta);
+  z-index:0;
+}
+button.hollow:hover::before{ transform: scaleX(1); }
+button.hollow:hover{ color: var(--color-dark-blue); }
+button.hollow > *{ position:relative; z-index:1; }
+
+/* --- Grid de 12 colunas --- */
+.grid{
+  display:grid;
+  grid-template-columns: repeat(var(--grid-columns), 1fr);
+  grid-column-gap: var(--grid-gap);
+  padding: 0 var(--space-sides);
+  margin: 0 auto;
+}
+
+.container{
+  width: var(--container-width);
+  margin: 0 auto;
+}
+
+/* --- Card de produto --- */
+.product-card{
+  height: 20.023vw;
+  width:100%;
+  border-radius: var(--radius-base);
+  background: var(--color-product-bg);
+  border: .086vw solid var(--color-product-stroke);
+  display:flex; align-items:center; justify-content:center;
+  overflow:hidden;
+  transition: background var(--duration-short) ease;
+}
+.product-card:hover{ background: var(--color-product-bg-hover); }
+
+.product-name{
+  font-size: 1.51vw;
+  font-weight: var(--weight-bold);
+  letter-spacing:-.03em;
+  line-height:1.3;
+}
+
+/* =========================================================================
+   ANIMAÇÕES (extraídas do site original)
+   ========================================================================= */
+@keyframes text-link-fadein{
+  0%{ opacity:1; clip-path: inset(0 0 0 100%); }
+  50%{ clip-path: inset(0 0 0 100%); }
+  100%{ opacity:1; clip-path: inset(0 0 0 0); }
+}
+
+@keyframes model-scale-in{
+  from{ transform: scale(0) translateY(30%); opacity:0; }
+  to{ transform: scale(1) translateY(0); opacity:1; }
+}
+
+@keyframes glow-scale-in{
+  from{ transform: translate(-50%,-30%) scale(0); }
+  to{ transform: translate(-50%,-50%) scale(1); }
+}
+
+/* Respeita usuários que pediram menos movimento */
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

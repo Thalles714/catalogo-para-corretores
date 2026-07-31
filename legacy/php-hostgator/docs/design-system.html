@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Piauí Tratores — Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <style>
+    /* Layout exclusivo do guia (não faz parte do site) */
+    .guide-header {
+      background: var(--color-ink);
+      color: var(--color-on-dark);
+      padding: var(--space-3xl) var(--space-sides) var(--space-2xl);
+    }
+    .guide-header .eyebrow {
+      display: block;
+      font-size: var(--text-tag);
+      font-weight: var(--weight-bold);
+      letter-spacing: var(--tracking-tag);
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: var(--space-md);
+    }
+    .guide-header h1 {
+      color: var(--color-on-dark);
+      margin-bottom: var(--space-md);
+    }
+    .guide-header p {
+      color: color-mix(in srgb, var(--color-on-dark) 75%, transparent);
+      max-width: 36rem;
+    }
+    .guide-header .brand-split {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: var(--weight-bold);
+      letter-spacing: var(--tracking-display);
+      text-transform: uppercase;
+      margin-top: var(--space-lg);
+    }
+    .guide-header .brand-split .piaui { color: var(--color-accent); }
+    .guide-header .brand-split .tratores { color: #7CB87C; }
+
+    nav.toc {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      padding: 0 var(--space-sides);
+      background: color-mix(in srgb, var(--color-paper) 92%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--color-line);
+    }
+    nav.toc a {
+      flex-shrink: 0;
+      padding: 1rem 0.9rem;
+      font-size: 0.8125rem;
+      font-weight: var(--weight-semibold);
+      color: var(--color-muted);
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+    }
+    nav.toc a:hover,
+    nav.toc a:focus-visible {
+      color: var(--color-brand-green);
+      border-bottom-color: var(--color-accent);
+      outline: none;
+    }
+
+    section.block {
+      padding: var(--space-2xl) var(--space-sides);
+      border-bottom: 1px solid var(--color-line);
+    }
+    section.block > h2 {
+      margin-bottom: var(--space-xs);
+    }
+    section.block > .desc {
+      color: var(--color-muted);
+      font-size: var(--text-small);
+      max-width: 40rem;
+      margin-bottom: var(--space-xl);
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: var(--space-md);
+    }
+    .swatch {
+      border-radius: var(--radius-base);
+      overflow: hidden;
+      border: 1px solid var(--color-line);
+      background: var(--color-surface);
+    }
+    .swatch-color { height: 88px; }
+    .swatch-info { padding: 0.75rem 0.9rem; }
+    .swatch-info .name { font-weight: var(--weight-semibold); font-size: 0.875rem; }
+    .swatch-info .hex {
+      font-size: 0.75rem;
+      color: var(--color-muted);
+      font-family: ui-monospace, monospace;
+    }
+    .swatch-info .role {
+      font-size: 0.7rem;
+      color: var(--color-muted);
+      margin-top: 0.25rem;
+    }
+
+    .type-row {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-lg);
+      padding: var(--space-md) 0;
+      border-bottom: 1px solid var(--color-line);
+      flex-wrap: wrap;
+    }
+    .type-row:last-child { border-bottom: none; }
+    .type-row .label {
+      width: 7rem;
+      flex-shrink: 0;
+      font-size: 0.7rem;
+      font-weight: var(--weight-bold);
+      letter-spacing: var(--tracking-tag);
+      text-transform: uppercase;
+      color: var(--color-muted);
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .dark-demo {
+      margin-top: var(--space-lg);
+      padding: var(--space-xl);
+      background: var(--color-ink);
+      border-radius: var(--radius-base);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+    .dark-demo .btn--secondary {
+      color: var(--color-on-dark);
+      border-color: var(--color-on-dark);
+    }
+    .dark-demo .btn--secondary:hover {
+      background: var(--color-on-dark);
+      color: var(--color-ink);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .space-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: 0.6rem;
+    }
+    .space-row .label {
+      width: 11rem;
+      flex-shrink: 0;
+      font-size: 0.75rem;
+      font-family: ui-monospace, monospace;
+      color: var(--color-muted);
+    }
+    .space-bar {
+      height: 14px;
+      background: var(--color-brand-green);
+      border-radius: 2px;
+    }
+
+    .misc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: var(--space-md);
+    }
+    .misc-item {
+      padding: var(--space-md);
+      background: var(--color-surface);
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius-base);
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--color-muted);
+    }
+    .misc-item .demo {
+      width: 100%;
+      height: 64px;
+      background: var(--color-brand-green-soft);
+      margin-bottom: var(--space-sm);
+    }
+
+    .note {
+      margin-top: var(--space-lg);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--color-brand-green-soft);
+      border-left: 3px solid var(--color-brand-green);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: var(--text-small);
+      color: var(--color-ink);
+      max-width: 48rem;
+    }
+    .note code {
+      font-family: ui-monospace, monospace;
+      font-size: 0.85em;
+      background: var(--color-surface);
+      padding: 0.1em 0.35em;
+      border-radius: 3px;
+    }
+
+    footer.guide-footer {
+      padding: var(--space-2xl) var(--space-sides);
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--color-muted);
+    }
+
+    @media (max-width: 700px) {
+      .type-row { flex-direction: column; gap: 0.35rem; }
+      .type-row .label { width: auto; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="guide-header">
+  <span class="eyebrow">Design System · Parte 1 · Jul 2026</span>
+  <h1>Piauí Tratores</h1>
+  <p>Guia de estilo vivo para o site de máquinas agrícolas. Paleta e tipografia derivadas das logos oficiais — simples, clara e sofisticada, sem poluição visual.</p>
+  <div class="brand-split" aria-hidden="true">
+    <span class="piaui">Piauí</span> <span class="tratores">Tratores</span>
+  </div>
+  <div class="horizon" style="margin-top: 1.5rem; max-width: 280px;" role="presentation"></div>
+</header>
+
+<nav class="toc" aria-label="Seções do guia">
+  <a href="#cores">Cores</a>
+  <a href="#tipografia">Tipografia</a>
+  <a href="#espacamento">Espaçamento</a>
+  <a href="#botoes">Botões</a>
+  <a href="#tags">Tags</a>
+  <a href="#cards">Cards</a>
+  <a href="#filtros">Filtros</a>
+  <a href="#assinatura">Assinatura</a>
+  <a href="#whatsapp">WhatsApp</a>
+</nav>
+
+<!-- CORES -->
+<section class="block" id="cores">
+  <h2>Cores</h2>
+  <p class="desc">Paleta enxuta a partir das logos: fundo cinza-aço claro (não creme), texto quase-preto, laranja da marca nos CTAs de WhatsApp, verde da marca como apoio pontual. Neutros de apoio para texto secundário e bordas.</p>
+  <div class="swatch-grid">
+    <div class="swatch">
+      <div class="swatch-color" style="background:#141814"></div>
+      <div class="swatch-info"><div class="name">Ink</div><div class="hex">#141814</div><div class="role">Texto principal</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#F3F5F3"></div>
+      <div class="swatch-info"><div class="name">Paper</div><div class="hex">#F3F5F3</div><div class="role">Fundo da página</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#F8A030"></div>
+      <div class="swatch-info"><div class="name">Accent</div><div class="hex">#F8A030</div><div class="role">CTA WhatsApp (logo)</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#E08E22"></div>
+      <div class="swatch-info"><div class="name">Accent Hover</div><div class="hex">#E08E22</div><div class="role">Hover do CTA</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#5C655C"></div>
+      <div class="swatch-info"><div class="name">Muted</div><div class="hex">#5C655C</div><div class="role">Texto secundário</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#D5DAD5"></div>
+      <div class="swatch-info"><div class="name">Line</div><div class="hex">#D5DAD5</div><div class="role">Bordas / divisores</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#005000"></div>
+      <div class="swatch-info"><div class="name">Brand Green</div><div class="hex">#005000</div><div class="role">Logo / horizonte</div></div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#FFFFFF; border-bottom:1px solid #D5DAD5"></div>
+      <div class="swatch-info"><div class="name">Surface</div><div class="hex">#FFFFFF</div><div class="role">Cards e inputs</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPOGRAFIA -->
+<section class="block" id="tipografia">
+  <h2>Tipografia</h2>
+  <p class="desc"><strong>Barlow Condensed</strong> nos títulos (eco da logo em caixa alta). <strong>Source Sans 3</strong> no corpo — limpa e legível para público leigo. Escala com <code>clamp()</code>.</p>
+
+  <div class="type-row"><span class="label">H1</span><span style="font-family:var(--font-display);font-size:var(--text-h1);font-weight:700;letter-spacing:var(--tracking-display);text-transform:uppercase;line-height:1.05">Máquinas certas para o campo</span></div>
+  <div class="type-row"><span class="label">H2</span><span style="font-family:var(--font-display);font-size:var(--text-h2);font-weight:700;letter-spacing:var(--tracking-display);text-transform:uppercase">Catálogo de tratores</span></div>
+  <div class="type-row"><span class="label">H3</span><span style="font-family:var(--font-display);font-size:var(--text-h3);font-weight:700;letter-spacing:var(--tracking-display);text-transform:uppercase">John Deere 6110J</span></div>
+  <div class="type-row"><span class="label">H4</span><span style="font-family:var(--font-display);font-size:var(--text-h4);font-weight:700;letter-spacing:var(--tracking-display);text-transform:uppercase">Implementos</span></div>
+  <div class="type-row"><span class="label">Body</span><span style="font-size:var(--text-body);max-width:40rem">Tratores e implementos usados, revisados e prontos para o trabalho. Interface simples: o cliente encontra a máquina e fala direto no WhatsApp.</span></div>
+  <div class="type-row"><span class="label">Small</span><span style="font-size:var(--text-small);color:var(--color-muted)">Ano 2018 · 110 cv · Teresina, PI</span></div>
+</section>
+
+<!-- ESPAÇAMENTO -->
+<section class="block" id="espacamento">
+  <h2>Espaçamento &amp; forma</h2>
+  <p class="desc">Escala em rem + seções fluidas. Raios discretos (industrial), sombras mínimas.</p>
+  <div class="space-row"><span class="label">--space-sm (0.75rem)</span><div class="space-bar" style="width:24px"></div></div>
+  <div class="space-row"><span class="label">--space-md (1rem)</span><div class="space-bar" style="width:32px"></div></div>
+  <div class="space-row"><span class="label">--space-lg (1.5rem)</span><div class="space-bar" style="width:48px"></div></div>
+  <div class="space-row"><span class="label">--space-xl (2rem)</span><div class="space-bar" style="width:64px"></div></div>
+  <div class="space-row"><span class="label">--space-2xl (3rem)</span><div class="space-bar" style="width:96px"></div></div>
+
+  <div class="misc-grid" style="margin-top:2rem">
+    <div class="misc-item"><div class="demo" style="border-radius:4px"></div>--radius-sm (4px)</div>
+    <div class="misc-item"><div class="demo" style="border-radius:8px"></div>--radius-base (8px)</div>
+    <div class="misc-item"><div class="demo" style="border-radius:999px"></div>--radius-pill</div>
+    <div class="misc-item"><div class="demo" style="box-shadow:var(--shadow-soft);background:#fff;border:1px solid var(--color-line)"></div>--shadow-soft</div>
+  </div>
+</section>
+
+<!-- BOTÕES -->
+<section class="block" id="botoes">
+  <h2>Botões</h2>
+  <p class="desc">O botão principal é sempre o CTA de WhatsApp (laranja da logo). Secundário em contorno para “Ver detalhes” e navegação. Tamanho generoso para leigos.</p>
+  <div class="button-row">
+    <a class="btn btn--whatsapp btn--lg" data-whatsapp data-product="John Deere 6110J" href="#">
+      <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.47 14.38c-.28-.14-1.64-.81-1.9-.9-.25-.1-.44-.14-.62.14-.18.27-.71.9-.87 1.08-.16.18-.32.2-.6.07-.28-.14-1.17-.43-2.23-1.37-.82-.73-1.38-1.64-1.54-1.91-.16-.28-.02-.43.12-.57.13-.12.28-.32.42-.48.14-.16.18-.27.28-.45.09-.18.05-.34-.02-.48-.07-.14-.62-1.5-.85-2.05-.22-.53-.45-.46-.62-.47h-.53c-.18 0-.48.07-.73.34-.25.27-.96.94-.96 2.3s.98 2.67 1.12 2.85c.14.18 1.93 2.95 4.68 4.14.65.28 1.16.45 1.56.57.65.2 1.25.18 1.72.11.52-.08 1.64-.67 1.87-1.32.23-.65.23-1.2.16-1.32-.07-.11-.25-.18-.53-.32z"/><path d="M12.04 2C6.5 2 2.01 6.49 2.01 12.02c0 1.77.46 3.49 1.34 5.01L2 22l5.1-1.34a10 10 0 0 0 4.94 1.26h.01c5.53 0 10.02-4.49 10.02-10.02C22.07 6.49 17.57 2 12.04 2zm0 18.29h-.01a8.27 8.27 0 0 1-4.21-1.15l-.3-.18-3.03.8.81-2.95-.2-.3a8.28 8.28 0 0 1-1.27-4.42c0-4.57 3.72-8.29 8.3-8.29 4.57 0 8.29 3.72 8.29 8.29 0 4.57-3.72 8.3-8.29 8.3z"/></svg>
+      <span>Falar no WhatsApp</span>
+    </a>
+    <a class="btn btn--secondary" href="#">Ver detalhes</a>
+    <button type="button" class="btn btn--ghost">Limpar filtros</button>
+  </div>
+  <div class="dark-demo">
+    <a class="btn btn--whatsapp" data-whatsapp href="#"><span>Falar no WhatsApp</span></a>
+    <a class="btn btn--secondary" href="#">Ver catálogo</a>
+  </div>
+</section>
+
+<!-- TAGS -->
+<section class="block" id="tags">
+  <h2>Tags &amp; condição</h2>
+  <p class="desc">Tags para marca e atributos. Badges pill para condição do equipamento — leitura imediata.</p>
+  <div class="tag-row" style="margin-bottom:1.25rem">
+    <span class="tag">Usado</span>
+    <span class="tag tag--accent">Revisado</span>
+    <span class="tag tag--brand">John Deere</span>
+    <span class="tag tag--brand">Massey Ferguson</span>
+    <span class="tag tag--brand">New Holland</span>
+  </div>
+  <div class="tag-row">
+    <span class="badge-condition badge-condition--usado">Usado</span>
+    <span class="badge-condition badge-condition--revisado">Revisado</span>
+    <span class="badge-condition badge-condition--seminovo">Seminovo</span>
+  </div>
+</section>
+
+<!-- CARDS -->
+<section class="block" id="cards">
+  <h2>Card de produto</h2>
+  <p class="desc">Foto, nome/modelo, ano, tags e dois caminhos claros: detalhes ou WhatsApp. Sem sombra pesada — borda sutil e hierarquia tipográfica.</p>
+  <div class="product-grid">
+    <article class="product-card">
+      <div class="product-card__media">
+        <div class="product-card__media-placeholder">Foto do trator</div>
+        <span class="product-card__badge badge-condition badge-condition--revisado">Revisado</span>
+      </div>
+      <div class="product-card__body">
+        <div class="product-card__meta">
+          <span class="tag tag--brand">John Deere</span>
+          <span class="tag">Trator</span>
+        </div>
+        <h3 class="product-card__title"><a href="#">John Deere 6110J</a></h3>
+        <p class="product-card__specs">Ano 2018 · 110 cv</p>
+        <div class="product-card__actions">
+          <a class="btn btn--secondary btn--sm" href="#">Ver detalhes</a>
+          <a class="btn btn--whatsapp btn--sm" data-whatsapp data-product="John Deere 6110J" href="#">WhatsApp</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card">
+      <div class="product-card__media">
+        <div class="product-card__media-placeholder">Foto do implemento</div>
+        <span class="product-card__badge badge-condition badge-condition--usado">Usado</span>
+      </div>
+      <div class="product-card__body">
+        <div class="product-card__meta">
+          <span class="tag tag--brand">Baldan</span>
+          <span class="tag">Implemento</span>
+        </div>
+        <h3 class="product-card__title"><a href="#">Grade Aradora 28 discos</a></h3>
+        <p class="product-card__specs">Ano 2015 · 28 discos</p>
+        <div class="product-card__actions">
+          <a class="btn btn--secondary btn--sm" href="#">Ver detalhes</a>
+          <a class="btn btn--whatsapp btn--sm" data-whatsapp data-product="Grade Aradora 28 discos" href="#">WhatsApp</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card">
+      <div class="product-card__media">
+        <div class="product-card__media-placeholder">Foto do trator</div>
+        <span class="product-card__badge badge-condition badge-condition--seminovo">Seminovo</span>
+      </div>
+      <div class="product-card__body">
+        <div class="product-card__meta">
+          <span class="tag tag--brand">Massey Ferguson</span>
+          <span class="tag">Trator</span>
+        </div>
+        <h3 class="product-card__title"><a href="#">MF 4292</a></h3>
+        <p class="product-card__specs">Ano 2021 · 110 cv</p>
+        <div class="product-card__actions">
+          <a class="btn btn--secondary btn--sm" href="#">Ver detalhes</a>
+          <a class="btn btn--whatsapp btn--sm" data-whatsapp data-product="MF 4292" href="#">WhatsApp</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- FILTROS -->
+<section class="block" id="filtros">
+  <h2>Barra de filtros</h2>
+  <p class="desc">Filtros simples e legíveis. Labels em português claro. Em mobile, a mesma estrutura colapsa (comportamento nas páginas reais).</p>
+  <div class="filter-bar" style="max-width:720px">
+    <p class="filter-bar__title">Filtrar máquinas</p>
+    <div class="filter-chips" role="group" aria-label="Tipo de máquina">
+      <button type="button" class="filter-chip" aria-pressed="true">Todos</button>
+      <button type="button" class="filter-chip" aria-pressed="false">Tratores</button>
+      <button type="button" class="filter-chip" aria-pressed="false">Implementos</button>
+      <button type="button" class="filter-chip" aria-pressed="false">Colheitadeiras</button>
+    </div>
+    <div class="filter-bar__row">
+      <div class="filter-field">
+        <label for="filtro-marca">Marca</label>
+        <select id="filtro-marca">
+          <option>Todas</option>
+          <option>John Deere</option>
+          <option>Massey Ferguson</option>
+          <option>New Holland</option>
+        </select>
+      </div>
+      <div class="filter-field">
+        <label for="filtro-condicao">Condição</label>
+        <select id="filtro-condicao">
+          <option>Todas</option>
+          <option>Usado</option>
+          <option>Revisado</option>
+          <option>Seminovo</option>
+        </select>
+      </div>
+      <div class="filter-field">
+        <label for="filtro-ano">Ano a partir de</label>
+        <select id="filtro-ano">
+          <option>Qualquer</option>
+          <option>2015</option>
+          <option>2018</option>
+          <option>2020</option>
+        </select>
+      </div>
+    </div>
+    <div class="filter-bar__actions">
+      <button type="button" class="btn btn--ghost btn--sm">Limpar filtros</button>
+    </div>
+  </div>
+</section>
+
+<!-- ASSINATURA -->
+<section class="block" id="assinatura">
+  <h2>Elemento de assinatura</h2>
+  <p class="desc">As curvas de horizonte da logo (verde + laranja) viram um divisor leve entre seções — sem ícones decorativos extras.</p>
+  <div style="max-width:320px">
+    <div class="horizon" role="presentation"></div>
+  </div>
+  <p style="margin-top:1.5rem;font-size:var(--text-small);color:var(--color-muted)">Classe <code>.horizon</code> · variante <code>.horizon--sm</code></p>
+</section>
+
+<!-- WHATSAPP -->
+<section class="block" id="whatsapp">
+  <h2>Configuração do WhatsApp</h2>
+  <p class="desc">Número e montagem da URL ficam em um único lugar (PHP + JS). Troque o placeholder quando tiver o número final.</p>
+  <div class="note">
+    <strong>Onde alterar o número:</strong><br>
+    PHP → <code>includes/config.php</code> → constante <code>WHATSAPP_NUMBER</code><br>
+    JS → <code>assets/js/config.js</code> → <code>PIAUI_CONFIG.WHATSAPP_NUMBER</code><br><br>
+    Formato: só dígitos com DDI, ex. <code>5586999999999</code>.<br>
+    Mensagem com produto: <em>“Olá! Tenho interesse no produto: {nome}. Pode me passar mais informações?”</em>
+  </div>
+  <p style="margin-top:1.25rem;font-size:var(--text-small);color:var(--color-muted)">
+    URL de exemplo deste guia (número placeholder):
+    <br><code id="wa-demo-url" style="word-break:break-all"></code>
+  </p>
+</section>
+
+<footer class="guide-footer">
+  Piauí Tratores · Design System Parte 1 · Tokens em <code>assets/css/tokens.css</code>
+  <div class="horizon horizon--sm" style="max-width:160px;margin:1.25rem auto 0" role="presentation"></div>
+</footer>
+
+<script src="../assets/js/config.js"></script>
+<script>
+  document.querySelectorAll('[data-whatsapp]').forEach((el) => {
+    const product = el.getAttribute('data-product') || null;
+    el.href = window.PIAUI_CONFIG.whatsappUrl(product);
+    el.target = '_blank';
+    el.rel = 'noopener noreferrer';
+  });
+
+  const demo = document.getElementById('wa-demo-url');
+  if (demo) {
+    demo.textContent = window.PIAUI_CONFIG.whatsappUrl('John Deere 6110J');
+  }
+
+  document.querySelectorAll('.filter-chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      chip.parentElement.querySelectorAll('.filter-chip').forEach((c) => {
+        c.setAttribute('aria-pressed', 'false');
+      });
+      chip.setAttribute('aria-pressed', 'true');
+    });
+  });
+</script>
+</body>
+</html>

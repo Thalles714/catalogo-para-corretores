@@ -1,0 +1,32 @@
+# Piauí Tratores — Apache (Hostgator / cPanel)
+
+Options -Indexes
+RewriteEngine On
+
+# Bloquear pastas sensíveis
+RewriteRule ^(data|includes)(/|$) - [F,L]
+
+# HTTPS (descomente em produção com SSL ativo)
+# RewriteCond %{HTTPS} off
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Arquivos/diretórios reais
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Admin
+RewriteRule ^admin/?$ admin/index.php [L,QSA]
+RewriteRule ^admin/([a-z0-9-]+\.php)$ admin/$1 [L,QSA]
+
+# URL amigável de produto
+RewriteRule ^catalogo/([a-z0-9]+(?:-[a-z0-9]+)*)/?$ public/produto.php?slug=$1 [L,QSA]
+
+# Catálogo
+RewriteRule ^catalogo/?$ public/catalogo.php [L,QSA]
+
+# Home
+RewriteRule ^$ public/index.php [L]
+
+# Páginas PHP em /public
+RewriteRule ^([a-z0-9-]+\.php)$ public/$1 [L,QSA]

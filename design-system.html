@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coffee-Tech — Design System</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;400;450;500;600&display=swap');
+
+/* ============ TOKENS (mesmos do design-tokens.css) ============ */
+:root{
+  --color-dark-blue:#0D0E13;
+  --color-creme:#F3EDE3;
+  --color-creme-light:#FBF8F3;
+  --color-beige:#E5E2DD;
+  --color-grey-beige:#67625E;
+  --color-med-beige:#6f6f73;
+  --color-orange:#C8603D;
+  --color-orange-hover:#A85032;
+  --color-product-bg:#DCD8D3;
+  --color-product-bg-hover:#EFECE8;
+  --color-product-stroke:#ffffff;
+
+  --font-primary:'Inter',sans-serif;
+  --radius-base:14px;
+  --radius-pill:100px;
+  --shadow-soft:0 2px 8px rgba(0,0,0,.12);
+  --shadow-deep:0 10px 28px rgba(0,0,0,.4);
+  --ease-cta:cubic-bezier(.60,.50,0,1);
+  --duration-base:0.6s;
+  --duration-short:0.3s;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-primary);
+  background:var(--color-creme-light);
+  color:var(--color-dark-blue);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ============ LAYOUT DO GUIA ============ */
+.guide-header{
+  background:var(--color-dark-blue);
+  color:var(--color-creme);
+  padding:64px 6vw 48px;
+}
+.guide-header .eyebrow{
+  text-transform:uppercase;
+  letter-spacing:.15em;
+  font-size:12px;
+  font-weight:600;
+  color:var(--color-orange);
+  margin-bottom:16px;
+  display:block;
+}
+.guide-header h1{
+  font-size:clamp(32px,5vw,64px);
+  font-weight:500;
+  letter-spacing:-.03em;
+  line-height:1;
+  margin-bottom:16px;
+}
+.guide-header p{
+  max-width:560px;
+  color:var(--color-beige);
+  font-size:16px;
+}
+
+nav.toc{
+  position:sticky; top:0; z-index:50;
+  background:rgba(251,248,243,.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--color-beige);
+  display:flex; gap:0; overflow-x:auto;
+  padding:0 6vw;
+}
+nav.toc a{
+  color:var(--color-grey-beige);
+  text-decoration:none;
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:-.01em;
+  padding:16px 14px;
+  white-space:nowrap;
+  border-bottom:2px solid transparent;
+  transition:color .2s ease, border-color .2s ease;
+}
+nav.toc a:hover, nav.toc a:focus-visible{
+  color:var(--color-orange);
+  border-bottom-color:var(--color-orange);
+  outline:none;
+}
+
+section.block{
+  padding:56px 6vw;
+  border-bottom:1px solid var(--color-beige);
+}
+section.block h2{
+  font-size:28px;
+  font-weight:600;
+  letter-spacing:-.02em;
+  margin-bottom:8px;
+}
+section.block > .desc{
+  color:var(--color-grey-beige);
+  font-size:14px;
+  max-width:640px;
+  margin-bottom:32px;
+}
+
+/* ============ COLOR SWATCHES ============ */
+.swatch-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+  gap:16px;
+}
+.swatch{
+  border-radius:var(--radius-base);
+  overflow:hidden;
+  border:1px solid var(--color-beige);
+  background:#fff;
+}
+.swatch-color{ height:88px; }
+.swatch-info{ padding:12px 14px; }
+.swatch-info .name{ font-weight:600; font-size:13px; }
+.swatch-info .hex{ font-size:12px; color:var(--color-med-beige); font-family:monospace; }
+
+/* ============ TYPOGRAPHY ============ */
+.type-row{
+  display:flex; align-items:baseline; gap:24px;
+  padding:20px 0; border-bottom:1px solid var(--color-beige);
+  flex-wrap:wrap;
+}
+.type-row:last-child{ border-bottom:none; }
+.type-row .label{
+  font-size:11px; text-transform:uppercase; letter-spacing:.1em;
+  color:var(--color-med-beige); font-weight:600; width:110px; flex-shrink:0;
+}
+.type-sample.h1{ font-size:clamp(32px,6vw,76px); font-weight:500; letter-spacing:-.03em; line-height:.95; }
+.type-sample.h2{ font-size:clamp(26px,4vw,52px); font-weight:600; letter-spacing:-.03em; line-height:.97; }
+.type-sample.h3{ font-size:clamp(22px,3vw,40px); font-weight:600; letter-spacing:-.025em; line-height:1; }
+.type-sample.h4{ font-size:clamp(18px,2vw,24px); font-weight:600; letter-spacing:-.02em; }
+.type-sample.h5{ font-size:18px; font-weight:500; letter-spacing:-.01em; }
+.type-sample.body{ font-size:16px; font-weight:400; }
+.type-sample.link{ font-size:16px; font-weight:450; text-decoration:underline; text-underline-offset:3px; }
+.weight-strip{ display:flex; gap:28px; flex-wrap:wrap; font-size:20px; }
+.weight-strip span small{ display:block; font-size:11px; color:var(--color-med-beige); font-weight:600; margin-top:4px; }
+
+/* ============ SPACING ============ */
+.space-row{ display:flex; align-items:center; gap:16px; margin-bottom:10px; }
+.space-bar{ background:var(--color-orange); height:16px; border-radius:4px; }
+.space-row .label{ width:170px; font-size:12px; font-family:monospace; color:var(--color-grey-beige); flex-shrink:0; }
+
+/* ============ GRID DEMO ============ */
+.grid-demo{
+  display:grid; grid-template-columns:repeat(12,1fr); gap:8px;
+}
+.grid-demo .col{
+  background:var(--color-beige); border-radius:6px;
+  text-align:center; font-size:11px; color:var(--color-grey-beige);
+  padding:10px 0; font-family:monospace;
+}
+
+/* ============ BUTTONS ============ */
+.button-row{ display:flex; gap:16px; flex-wrap:wrap; align-items:center; }
+button{
+  all:unset; display:inline-flex; align-items:center; justify-content:center;
+  gap:8px; font-family:var(--font-primary); font-size:15px; font-weight:600;
+  letter-spacing:-.01em; line-height:1; padding:14px 26px; cursor:pointer;
+  border-radius:var(--radius-pill); transition:color var(--duration-base) var(--ease-cta), background .2s ease;
+}
+button.filled{
+  background:var(--color-orange); color:var(--color-creme-light);
+  border:1.5px solid var(--color-orange); position:relative; overflow:hidden;
+}
+button.filled::before{
+  content:''; position:absolute; inset:0; background:var(--color-creme-light);
+  transform:scaleX(0); transform-origin:left center;
+  transition:transform var(--duration-base) var(--ease-cta); z-index:0;
+}
+button.filled:hover::before{ transform:scaleX(1); }
+button.filled:hover{ color:var(--color-orange); }
+button.filled > *{ position:relative; z-index:1; }
+
+button.hollow{
+  background:transparent; color:var(--color-dark-blue);
+  border:1.5px solid var(--color-dark-blue); position:relative; overflow:hidden;
+}
+button.hollow::before{
+  content:''; position:absolute; inset:0; background:var(--color-dark-blue);
+  transform:scaleX(0); transform-origin:left center;
+  transition:transform var(--duration-base) var(--ease-cta); z-index:0;
+}
+button.hollow:hover::before{ transform:scaleX(1); }
+button.hollow:hover{ color:var(--color-creme-light); }
+button.hollow > *{ position:relative; z-index:1; }
+
+button:focus-visible{ outline:2px solid var(--color-orange); outline-offset:3px; }
+
+/* dark demo box for hollow button on dark bg */
+.dark-demo{
+  background:var(--color-dark-blue); border-radius:var(--radius-base);
+  padding:32px; display:flex; gap:16px; flex-wrap:wrap;
+}
+.dark-demo button.hollow{ color:var(--color-creme-light); border-color:var(--color-creme-light); }
+.dark-demo button.hollow::before{ background:var(--color-creme-light); }
+.dark-demo button.hollow:hover{ color:var(--color-dark-blue); }
+
+/* ============ TAG ============ */
+.tag{
+  font-size:11px; border:1px solid var(--color-dark-blue); display:inline-block;
+  padding:6px 12px; border-radius:var(--radius-pill); text-transform:uppercase;
+  font-weight:700; line-height:1; letter-spacing:.03em;
+}
+
+/* ============ CARDS ============ */
+.card-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; }
+.product-card{
+  border-radius:var(--radius-base); background:var(--color-product-bg);
+  border:2px solid var(--color-product-stroke); box-shadow:var(--shadow-soft);
+  aspect-ratio:1/1; display:flex; align-items:center; justify-content:center;
+  transition:background .3s ease, transform .3s ease; cursor:pointer;
+  font-size:13px; color:var(--color-grey-beige);
+}
+.product-card:hover{ background:var(--color-product-bg-hover); transform:translateY(-4px); }
+.product-meta{ margin-top:12px; }
+.product-meta .name{ font-weight:600; font-size:15px; letter-spacing:-.01em; }
+.product-meta .tags{ display:flex; gap:6px; margin-top:8px; }
+
+.blog-card{ display:flex; flex-direction:column; gap:10px; }
+.blog-card .thumb{
+  background:var(--color-beige); border-radius:var(--radius-base);
+  aspect-ratio:16/10; display:flex; align-items:center; justify-content:center;
+  color:var(--color-med-beige); font-size:12px;
+}
+.blog-card h5{ font-size:16px; font-weight:600; letter-spacing:-.01em; }
+.blog-card p{ font-size:13px; color:var(--color-grey-beige); }
+
+/* ============ ANIMATION DEMOS ============ */
+.anim-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:20px; }
+.anim-box{
+  background:var(--color-dark-blue); color:var(--color-creme-light);
+  border-radius:var(--radius-base); padding:28px; text-align:center;
+  font-size:13px; cursor:pointer; overflow:hidden; position:relative;
+}
+.anim-box small{ display:block; margin-top:14px; color:var(--color-beige); opacity:.6; font-size:11px; }
+.anim-target{
+  width:48px;height:48px;border-radius:50%;background:var(--color-orange);
+  margin:0 auto;
+}
+@keyframes model-scale-in{ from{transform:scale(0) translateY(30%);opacity:0;} to{transform:scale(1) translateY(0);opacity:1;} }
+@keyframes glow-pulse{ 0%,100%{box-shadow:0 0 0 0 rgba(200,96,61,.5);} 50%{box-shadow:0 0 0 14px rgba(200,96,61,0);} }
+@keyframes underline-fade{ 0%{clip-path:inset(0 0 0 100%);} 100%{clip-path:inset(0 0 0 0);} }
+.anim-box.play-scale .anim-target{ animation: model-scale-in .6s cubic-bezier(.60,.50,0,1); }
+.anim-box.play-glow .anim-target{ animation: glow-pulse 1.4s ease infinite; }
+.anim-box .underline-demo{
+  display:inline-block; border-bottom:2px solid var(--color-orange);
+  padding-bottom:2px;
+}
+.anim-box.play-underline .underline-demo{ animation: underline-fade 1s cubic-bezier(.60,0,0,1); }
+
+/* ============ SHADOW/RADIUS ============ */
+.misc-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:20px; }
+.misc-item{
+  background:#fff; border:1px solid var(--color-beige); padding:24px;
+  text-align:center; font-size:12px; color:var(--color-grey-beige);
+}
+.misc-item .demo{ width:100%; height:70px; background:var(--color-beige); margin-bottom:12px; }
+
+footer.guide-footer{
+  padding:40px 6vw; text-align:center; color:var(--color-med-beige); font-size:12px;
+}
+
+code{ font-family:monospace; background:var(--color-beige); padding:2px 6px; border-radius:4px; font-size:.9em; }
+
+@media (max-width:700px){
+  .type-row{ flex-direction:column; gap:6px; }
+  .type-row .label{ width:auto; }
+}
+</style>
+</head>
+<body>
+
+<header class="guide-header">
+  <span class="eyebrow">Design System · Extraído em 18 Jul 2026</span>
+  <h1>Coffee-Tech</h1>
+  <p>Guia de estilo vivo, derivado diretamente do CSS e HTML do site original. Use esta página como referência única de verdade para construir novas telas com a mesma identidade visual.</p>
+</header>
+
+<nav class="toc">
+  <a href="#cores">Cores</a>
+  <a href="#tipografia">Tipografia</a>
+  <a href="#espacamento">Espaçamento</a>
+  <a href="#grid">Grid</a>
+  <a href="#botoes">Botões</a>
+  <a href="#tags">Tags</a>
+  <a href="#cards">Cards</a>
+  <a href="#animacoes">Animações</a>
+  <a href="#formas">Formas &amp; Sombras</a>
+</nav>
+
+<!-- ================= CORES ================= -->
+<section class="block" id="cores">
+  <h2>Cores</h2>
+  <p class="desc">Paleta quente e terrosa: fundo escuro quase-preto, texto creme, e um único acento laranja-terracota usado com moderação em CTAs.</p>
+  <div class="swatch-grid">
+    <div class="swatch"><div class="swatch-color" style="background:#0D0E13"></div><div class="swatch-info"><div class="name">Dark Blue</div><div class="hex">#0D0E13</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#C8603D"></div><div class="swatch-info"><div class="name">Orange (destaque)</div><div class="hex">#C8603D</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#A85032"></div><div class="swatch-info"><div class="name">Orange Hover</div><div class="hex">#A85032</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#F3EDE3"></div><div class="swatch-info"><div class="name">Creme</div><div class="hex">#F3EDE3</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#FBF8F3"></div><div class="swatch-info"><div class="name">Creme Light</div><div class="hex">#FBF8F3</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#E5E2DD"></div><div class="swatch-info"><div class="name">Beige</div><div class="hex">#E5E2DD</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#67625E"></div><div class="swatch-info"><div class="name">Grey Beige</div><div class="hex">#67625E</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#6f6f73"></div><div class="swatch-info"><div class="name">Med Beige</div><div class="hex">#6f6f73</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#DCD8D3"></div><div class="swatch-info"><div class="name">Product BG</div><div class="hex">#DCD8D3</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:#EFECE8"></div><div class="swatch-info"><div class="name">Product BG Hover</div><div class="hex">#EFECE8</div></div></div>
+  </div>
+</section>
+
+<!-- ================= TIPOGRAFIA ================= -->
+<section class="block" id="tipografia">
+  <h2>Tipografia</h2>
+  <p class="desc">Fonte única: <code>Inter</code> (pesos 400/450/500/600, ocasionalmente 100). No original, os tamanhos usam <code>vw</code> para escalar fluidamente com a viewport — aqui usamos <code>clamp()</code> como equivalente responsivo mais seguro.</p>
+
+  <div class="type-row"><span class="label">H1 · 500</span><span class="type-sample h1">Coffee Roasting Reinvented</span></div>
+  <div class="type-row"><span class="label">H2 · 600</span><span class="type-sample h2">Engineered for roasters</span></div>
+  <div class="type-row"><span class="label">H3 · 600</span><span class="type-sample h3">Precision at every batch</span></div>
+  <div class="type-row"><span class="label">H4 · 600</span><span class="type-sample h4">Smokeless Technology</span></div>
+  <div class="type-row"><span class="label">H5 · 500</span><span class="type-sample h5">Product specification</span></div>
+  <div class="type-row"><span class="label">Body · 400</span><span class="type-sample body">Texto de parágrafo padrão, usado em descrições de produto e conteúdo de blog.</span></div>
+  <div class="type-row"><span class="label">Link · 450</span><span class="type-sample link">Saiba mais</span></div>
+
+  <div style="margin-top:32px;">
+    <div class="weight-strip">
+      <span>Aa <small>100 · Light</small></span>
+      <span style="font-weight:400">Aa <small>400 · Regular</small></span>
+      <span style="font-weight:450">Aa <small>450 · Medium</small></span>
+      <span style="font-weight:500">Aa <small>500 · Semibold</small></span>
+      <span style="font-weight:600">Aa <small>600 · Bold</small></span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ESPAÇAMENTO ================= -->
+<section class="block" id="espacamento">
+  <h2>Espaçamento</h2>
+  <p class="desc">Escala fluida baseada em <code>vw</code>, mantendo proporções consistentes entre elementos em qualquer tamanho de tela.</p>
+  <div class="space-row"><span class="label">--space-section (2.89vw)</span><div class="space-bar" style="width:58px"></div></div>
+  <div class="space-row"><span class="label">--space-sides (4.63vw)</span><div class="space-bar" style="width:93px"></div></div>
+  <div class="space-row"><span class="label">--grid-gap (2.89vw)</span><div class="space-bar" style="width:58px"></div></div>
+  <div class="space-row"><span class="label">--box-padding (2vw 2.5vw)</span><div class="space-bar" style="width:40px"></div></div>
+  <div class="space-row"><span class="label">--radius-base (0.868vw)</span><div class="space-bar" style="width:17px"></div></div>
+</section>
+
+<!-- ================= GRID ================= -->
+<section class="block" id="grid">
+  <h2>Grid</h2>
+  <p class="desc">Sistema de 12 colunas com <code>display:grid</code>, gap de <code>2.89vw</code> e padding lateral de <code>4.63vw</code>. Container principal usa <code>width:90.7%</code>.</p>
+  <div class="grid-demo">
+    <div class="col">1</div><div class="col">2</div><div class="col">3</div><div class="col">4</div>
+    <div class="col">5</div><div class="col">6</div><div class="col">7</div><div class="col">8</div>
+    <div class="col">9</div><div class="col">10</div><div class="col">11</div><div class="col">12</div>
+  </div>
+</section>
+
+<!-- ================= BOTÕES ================= -->
+<section class="block" id="botoes">
+  <h2>Botões</h2>
+  <p class="desc">Dois estilos: <strong>filled</strong> (CTA primário, fundo laranja) e <strong>hollow</strong> (CTA secundário, contorno). Ambos usam uma transição de preenchimento deslizante no hover (<code>transform:scaleX()</code>), não um simples fade de cor.</p>
+  <div class="button-row" style="margin-bottom:20px;">
+    <button class="filled"><span>Products</span></button>
+    <button class="hollow" style="border-color:var(--color-dark-blue); color:var(--color-dark-blue);">Contact Us</button>
+  </div>
+  <div class="dark-demo">
+    <button class="filled"><span>Ver catálogo</span></button>
+    <button class="hollow">Falar conosco</button>
+  </div>
+</section>
+
+<!-- ================= TAGS ================= -->
+<section class="block" id="tags">
+  <h2>Tags</h2>
+  <p class="desc">Badges pill, uppercase, usadas para categorizar produtos e posts.</p>
+  <div class="button-row">
+    <span class="tag">Commercial</span>
+    <span class="tag">Smokeless</span>
+    <span class="tag">Cocoa &amp; Nuts</span>
+    <span class="tag">Lab Equipment</span>
+  </div>
+</section>
+
+<!-- ================= CARDS ================= -->
+<section class="block" id="cards">
+  <h2>Cards</h2>
+  <p class="desc">Card de produto: fundo bege claro, borda branca de 2px, cantos arredondados, hover que clareia o fundo e levanta o card levemente.</p>
+  <div class="card-grid" style="margin-bottom:40px;">
+    <div>
+      <div class="product-card">Foto do produto</div>
+      <div class="product-meta">
+        <div class="name">Ghibli R15</div>
+        <div class="tags"><span class="tag">Commercial</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="product-card">Foto do produto</div>
+      <div class="product-meta">
+        <div class="name">FZ-94 Evo</div>
+        <div class="tags"><span class="tag">Shop Roaster</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="product-card">Foto do produto</div>
+      <div class="product-meta">
+        <div class="name">Silon ZR-7</div>
+        <div class="tags"><span class="tag">Cocoa &amp; Nuts</span></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="desc">Card de blog: imagem, título e trecho — layout em coluna simples.</p>
+  <div class="card-grid">
+    <div class="blog-card">
+      <div class="thumb">Imagem do post</div>
+      <h5>Conduction vs Convection Roasting</h5>
+      <p>Uma visão técnica sobre os métodos de torra.</p>
+    </div>
+    <div class="blog-card">
+      <div class="thumb">Imagem do post</div>
+      <h5>Low-Emission Roasting</h5>
+      <p>Energia renovável aplicada à torrefação.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ANIMAÇÕES ================= -->
+<section class="block" id="animacoes">
+  <h2>Animações</h2>
+  <p class="desc">Clique em cada caixa para reproduzir a animação. Os easings personalizados (<code>cubic-bezier(.60,.50,0,1)</code>) dão uma sensação mais "elástica" que o ease padrão do navegador.</p>
+  <div class="anim-grid">
+    <div class="anim-box" onclick="this.classList.remove('play-scale'); void this.offsetWidth; this.classList.add('play-scale')">
+      <div class="anim-target"></div>
+      <small>model-scale-in · clique para tocar</small>
+    </div>
+    <div class="anim-box" onclick="this.classList.remove('play-glow'); void this.offsetWidth; this.classList.add('play-glow')">
+      <div class="anim-target"></div>
+      <small>glow-pulse · clique para tocar</small>
+    </div>
+    <div class="anim-box" onclick="this.classList.remove('play-underline'); void this.offsetWidth; this.classList.add('play-underline')">
+      <span class="underline-demo">Saiba mais →</span>
+      <small>underline-fadein · clique para tocar</small>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FORMAS & SOMBRAS ================= -->
+<section class="block" id="formas">
+  <h2>Formas &amp; Sombras</h2>
+  <div class="misc-grid">
+    <div class="misc-item"><div class="demo" style="border-radius:14px"></div>--radius-base (14px)</div>
+    <div class="misc-item"><div class="demo" style="border-radius:100px"></div>--radius-pill (tags)</div>
+    <div class="misc-item"><div class="demo" style="box-shadow:0 2px 8px rgba(0,0,0,.12)"></div>--shadow-soft</div>
+    <div class="misc-item"><div class="demo" style="box-shadow:0 10px 28px rgba(0,0,0,.4)"></div>--shadow-deep</div>
+  </div>
+</section>
+
+<footer class="guide-footer">
+  Design System gerado a partir da análise do site Coffee-Tech · Tokens completos em <code>design-tokens.css</code>
+</footer>
+
+</body>
+</html>

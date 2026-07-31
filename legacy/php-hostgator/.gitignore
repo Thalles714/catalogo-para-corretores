@@ -1,0 +1,6 @@
+includes/config.local.php
+data/*.sqlite
+data/*.sqlite-journal
+data/logs/
+uploads/products/*
+!uploads/products/.htaccess

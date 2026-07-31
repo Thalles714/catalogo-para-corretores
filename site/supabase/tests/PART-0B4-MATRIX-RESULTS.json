@@ -1,0 +1,151 @@
+{
+  "generated_at": "2026-07-18T22:29:58.998Z",
+  "summary": {
+    "pass": 28,
+    "fail": 0,
+    "skip": 0,
+    "total": 28
+  },
+  "results": [
+    {
+      "id": "anon.listings_published_visible",
+      "status": "pass",
+      "detail": "n=3"
+    },
+    {
+      "id": "anon.listings_draft_hidden",
+      "status": "pass",
+      "detail": "draft absent from anon select"
+    },
+    {
+      "id": "anon.categories_active",
+      "status": "pass",
+      "detail": "status=200 n=4"
+    },
+    {
+      "id": "anon.insert_listings_denied",
+      "status": "pass",
+      "detail": "status=401"
+    },
+    {
+      "id": "anon.is_admin_false",
+      "status": "pass",
+      "detail": "status=200 value=false"
+    },
+    {
+      "id": "anon.storage_upload_denied",
+      "status": "pass",
+      "detail": "status=400"
+    },
+    {
+      "id": "anon.storage_sign_published_path",
+      "status": "pass",
+      "detail": "status=400 (no binary in seed — not_found acceptable)"
+    },
+    {
+      "id": "anon.storage_sign_draft_denied_or_missing",
+      "status": "pass",
+      "detail": "status=400"
+    },
+    {
+      "id": "anon.machine_details_published",
+      "status": "pass",
+      "detail": "status=200 n=1"
+    },
+    {
+      "id": "anon.rural_details_draft_hidden",
+      "status": "pass",
+      "detail": "status=200 n=0"
+    },
+    {
+      "id": "user.login",
+      "status": "pass",
+      "detail": "token obtained (not printed)"
+    },
+    {
+      "id": "user.is_admin",
+      "status": "pass",
+      "detail": "expected=false got=false"
+    },
+    {
+      "id": "user.insert_listings",
+      "status": "pass",
+      "detail": "status=403"
+    },
+    {
+      "id": "user.select_draft",
+      "status": "pass",
+      "detail": "n=0"
+    },
+    {
+      "id": "user.storage_upload",
+      "status": "pass",
+      "detail": "status=400"
+    },
+    {
+      "id": "user.refresh_session",
+      "status": "pass",
+      "detail": "status=200"
+    },
+    {
+      "id": "user.logout",
+      "status": "pass",
+      "detail": "status=204"
+    },
+    {
+      "id": "admin.login",
+      "status": "pass",
+      "detail": "token obtained (not printed)"
+    },
+    {
+      "id": "admin.is_admin",
+      "status": "pass",
+      "detail": "expected=true got=true"
+    },
+    {
+      "id": "admin.insert_listings",
+      "status": "pass",
+      "detail": "status=201"
+    },
+    {
+      "id": "admin.delete_listings_cleanup",
+      "status": "pass",
+      "detail": "status=204"
+    },
+    {
+      "id": "admin.select_draft",
+      "status": "pass",
+      "detail": "n=1"
+    },
+    {
+      "id": "admin.storage_upload",
+      "status": "pass",
+      "detail": "status=200"
+    },
+    {
+      "id": "admin.storage_delete_cleanup",
+      "status": "pass",
+      "detail": "status=200"
+    },
+    {
+      "id": "admin.refresh_session",
+      "status": "pass",
+      "detail": "status=200"
+    },
+    {
+      "id": "admin.logout",
+      "status": "pass",
+      "detail": "status=204"
+    },
+    {
+      "id": "integrity.catalog_excludes_draft",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "id": "integrity.detail_published_only_in_anon_view",
+      "status": "pass",
+      "detail": "catalog_n=3 detail_n=3"
+    }
+  ]
+}

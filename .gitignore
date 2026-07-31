@@ -1,0 +1,69 @@
+# Secrets & environment
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Local PHP config with credentials
+**/config.local.php
+site/includes/config.local.php
+legacy/**/config.local.php
+
+# Local databases
+*.sqlite
+*.sqlite3
+*.db
+*-wal
+*-shm
+*.sqlite-journal
+**/data/*.sqlite
+**/data/*.sqlite-journal
+**/data/logs/
+
+# Uploads (keep .htaccess markers only)
+**/uploads/products/*
+!**/uploads/products/.htaccess
+
+# Node / Next (future)
+node_modules/
+.next/
+out/
+dist/
+coverage/
+.vercel/
+
+# Backups & archives
+*.zip
+backups/
+**/backups/
+
+# Logs & temp
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
+*.tmp
+*.temp
+*.swp
+*~
+
+# Ephemeral visual review screenshots (not product source)
+docs/design-system-evidence/
+docs/part-2-evidence/
+docs/part-2-1-audit-evidence/
+
+docs/part-2-1b-review-evidence/
+docs/part-2-3-review-evidence/
+docs/part-5-review-evidence/
+
+# Large media / local assets not for public source
+docs/videos.mp4
+docs/videos/
+
+# Prep artifacts / installers
+.portfolio-prep/
+*.msi
