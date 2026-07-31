@@ -1,5 +1,0 @@
-This skill text was provided by the project owner for use within this Cursor
-project. You may use, copy, and adapt it for work on this repository.
-
-No warranty is provided. Redistribution outside this project is at the
-project owner's discretion.
