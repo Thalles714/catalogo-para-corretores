@@ -1,66 +1,150 @@
-# Catálogo rural (Next.js) — portfólio demonstrativo
+# Catálogo Rural
 
-Monorepo de um catálogo público de imóveis rurais e máquinas agrícolas, com painel admin, hero editável e conversão via WhatsApp.
+Aplicação web para publicação e gerenciamento de imóveis rurais, máquinas e equipamentos agrícolas.
 
-**Live demo:** https://piaui-catalogo.vercel.app/
+O projeto reúne um catálogo público responsivo, busca e filtros, páginas de detalhes, gerenciamento de anúncios e controle de mídia por meio de um painel administrativo.
 
-> Projeto demonstrativo para portfólio. Os nomes, contatos, registros, anúncios e valores apresentados são fictícios.
+**Demonstração:** [piaui-catalogo.vercel.app](https://piaui-catalogo.vercel.app/)
 
-## Estrutura geral
+> Este repositório utiliza informações fictícias e placeholders. Contatos, registros, anúncios e valores são apenas demonstrativos.
+
+## Visão geral
+
+A aplicação foi construída para atender dois fluxos principais:
+
+- visitantes pesquisam imóveis e máquinas pelo catálogo público;
+- administradores gerenciam anúncios, imagens e conteúdos exibidos no site.
+
+A interface pública foi desenvolvida com foco em navegação simples, responsividade e acesso rápido às informações mais importantes de cada anúncio.
+
+## Funcionalidades
+
+- Catálogo de imóveis rurais, máquinas e equipamentos;
+- Busca e filtros por categoria e características;
+- Páginas individuais para os anúncios;
+- Listagens em destaque na página inicial;
+- Hero e conteúdos administráveis;
+- Painel administrativo protegido por autenticação;
+- Cadastro, edição e exclusão de anúncios;
+- Upload e gerenciamento de imagens;
+- Controle de publicação dos anúncios;
+- Navegação responsiva para desktop e dispositivos móveis;
+- Metadados, sitemap e robots para SEO;
+- Validações de dados e regras de acesso no banco;
+- Modo demonstrativo que bloqueia contatos reais.
+
+## Tecnologias
+
+### Aplicação
+
+- Next.js;
+- React;
+- TypeScript;
+- Tailwind CSS;
+- Supabase SSR;
+- ESLint.
+
+### Backend e infraestrutura
+
+- Supabase Auth;
+- PostgreSQL;
+- Supabase Storage;
+- Row Level Security;
+- Vercel.
+
+## Evolução técnica
+
+O projeto começou como uma aplicação PHP preparada para hospedagem compartilhada na HostGator.
+
+Essa primeira versão está preservada em [`legacy/php-hostgator`](./legacy/php-hostgator) como registro da evolução do sistema.
+
+Durante o desenvolvimento, a aplicação principal foi migrada para uma arquitetura baseada em Next.js, TypeScript e Supabase. A mudança permitiu separar melhor as responsabilidades, melhorar a manutenção do código e simplificar recursos como autenticação, armazenamento de imagens, banco de dados, deploy e evolução do painel administrativo.
+
+O legado não faz parte da aplicação publicada e não recebe novas funcionalidades.
+
+## Estrutura do repositório
 
 ```text
-piaui/
-├── site/                      # Aplicação Next.js (App Router)
-├── legacy/php-hostgator/      # Legado PHP — somente referência
-├── docs/                      # Planos, arquitetura, segurança
-├── logo/                      # Logos / marca visual
-└── prompts-*.md               # Briefings históricos (sanitizados)
+.
+├── site/                       # Aplicação principal
+│   ├── src/app/                # Rotas públicas, autenticação e administração
+│   ├── src/components/         # Componentes da interface
+│   ├── src/data/               # Conteúdos e configurações
+│   ├── src/lib/                # Serviços, consultas e regras auxiliares
+│   ├── scripts/                # Validações e rotinas do projeto
+│   └── supabase/               # Migrations, seeds e testes do banco
+├── legacy/php-hostgator/       # Primeira versão do sistema
+├── docs/                       # Decisões e documentação técnica
+└── logo/                       # Arquivos da identidade visual
 ```
 
-## `site/` vs `legacy/php-hostgator/`
+## Executando localmente
 
-| Pasta | Papel |
-|-------|--------|
-| `site/` | Aplicação moderna (Next.js + TypeScript + Tailwind + Supabase) |
-| `legacy/php-hostgator/` | Sistema PHP anterior, **preservado e congelado** |
+### Pré-requisitos
 
-**Não altere, mova, execute nem refatore arquivos dentro de `legacy/php-hostgator/`.**
+- Node.js 20 ou superior;
+- npm;
+- projeto Supabase configurado.
 
-## Aplicação (`site/`)
-
-### Instalar
+### Instalação
 
 ```bash
-cd site
+git clone https://github.com/Thalles714/catalogo-para-corretores.git
+cd catalogo-para-corretores/site
 npm install
 ```
 
-### Desenvolvimento
+Copie o arquivo de exemplo das variáveis de ambiente:
 
 ```bash
-cd site
+cp .env.example .env.local
+```
+
+Preencha as variáveis necessárias e inicie o ambiente de desenvolvimento:
+
+```bash
 npm run dev
 ```
 
-Abra [http://localhost:3000](http://localhost:3000).
+A aplicação ficará disponível em:
 
-### Lint, typecheck e build
+```text
+http://localhost:3000
+```
+
+## Qualidade e validação
+
+O projeto possui scripts para validação da interface pública, autenticação, filtros, painel administrativo, banco de dados e gerenciamento de mídia.
 
 ```bash
-cd site
 npm run lint
 npm run typecheck
 npm run build
 ```
 
-### Variáveis de ambiente
+Algumas validações adicionais disponíveis:
 
-Use `site/.env.example` como modelo. Crie `site/.env.local` localmente (ignorado pelo Git).  
-`SUPABASE_SERVICE_ROLE_KEY` nunca deve ir para o client.
-
-Contatos públicos usam placeholders fictícios. Com `DEMO_PORTFOLIO` ativo (padrão neste portfólio), CTAs de WhatsApp/Instagram/tel/mailto mostram aviso e **não** abrem canais reais.
+```bash
+npm run test:filters
+npm run test:contact
+npm run test:admin
+npm run test:admin-crud
+npm run test:hero
+npm run test:detail
+```
 
 ## Segurança
 
-- `.env*`, `.vercel` e credenciais estão no `.gitignore`
-- Não commite `.env.local`, service role keys ou dumps com dados reais
+- Variáveis sensíveis não são versionadas;
+- chaves administrativas permanecem apenas no servidor;
+- políticas de Row Level Security protegem os dados;
+- o painel exige autenticação;
+- contatos reais são desativados na versão de portfólio;
+- dados públicos deste repositório são fictícios.
+
+## Autor
+
+Desenvolvido por **Thalles Leal**.
+
+- [GitHub](https://github.com/Thalles714)
+- [LinkedIn](https://www.linkedin.com/in/thalles-leal-tavares-9b0404294/)
