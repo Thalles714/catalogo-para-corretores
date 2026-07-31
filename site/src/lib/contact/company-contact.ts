@@ -8,6 +8,7 @@ import {
   isValidWhatsAppDigits,
   normalizeWhatsAppDigits,
 } from "@/lib/contact/whatsapp-digits";
+import { DEMO_PORTFOLIO } from "@/lib/demo-portfolio";
 import { createClient } from "@/lib/supabase/server";
 
 export type CompanyContact = {
@@ -18,11 +19,25 @@ export type CompanyContact = {
   /** schema.org telephone when digits exist. */
   telephoneE164: string | null;
   /** Where the digits came from (for admin previews / debugging only). */
-  source: "contact_settings" | "env" | "static_fallback" | "none";
+  source:
+    | "contact_settings"
+    | "env"
+    | "static_fallback"
+    | "none"
+    | "demo_portfolio";
 };
 
 function envWhatsAppDigits(): string {
   return normalizeWhatsAppDigits(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "");
+}
+
+function demoPortfolioContact(): CompanyContact {
+  return {
+    whatsappDigits: contact.whatsappDigits,
+    whatsappDisplay: contact.whatsappDisplay,
+    telephoneE164: contact.telephoneE164,
+    source: "demo_portfolio",
+  };
 }
 
 function fallbackCompanyContact(): CompanyContact {
@@ -56,9 +71,14 @@ function fallbackCompanyContact(): CompanyContact {
 
 /**
  * Company default WhatsApp — prefer `contact_settings`, then env, then static.
+ * Portfolio demo always uses fictional static contact (ignores DB/env leftovers).
  * Cached per request; safe for SiteShell + listing queries in the same render.
  */
 export const getCompanyContact = cache(async (): Promise<CompanyContact> => {
+  if (DEMO_PORTFOLIO) {
+    return demoPortfolioContact();
+  }
+
   try {
     const supabase = await createClient();
     const { data, error } = await supabase
